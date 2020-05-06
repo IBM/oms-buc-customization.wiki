@@ -5,9 +5,9 @@ With the above steps, all the developers of the customization team are able to w
 Once a feature development reaches certain milestone, the content needs to be pushed to one of the 4 main branches so that all other non-customization users can access the content from a centrally hosted url. This page assumes that the **Enable UI to be hosted by BUC** checkbox was selected.
 
 **Variables reqired:**
-1. From the page: [Configure customization for BUC tenants](https://github.ibm.com/WCI/buc-custom-oms-buc-customization/wiki/Configure-customization-for-BUC-tenants) all the 12 variables/attributes noted for each of the 4 tenants. In case of trying this only for one branch and tenant, at least the 3 variables/attributes for that branch-tenant combination. We assume that all 12 variables/attributes have been noted.
-2. `APP_NAME`. Value: `custom-buc-custom-oms-buc-customization`.
-    * It is the `--base-href` value provided for the application in `package.json`. We will need to exclude the starting and trailing forward-slash, '/' from this value. Considering the value provided for our application in previous steps, the value will be: `custom-buc-custom-oms-buc-customization`.
+1. From the page: [Configure customization for BUC tenants](https://github.com/IBM/oms-buc-customization/wiki/Configure-customization-for-BUC-tenants) all the 12 variables/attributes noted for each of the 4 tenants. In case of trying this only for one branch and tenant, at least the 3 variables/attributes for that branch-tenant combination. We assume that all 12 variables/attributes have been noted.
+2. `APP_NAME`. Value: `custom-oms-buc-customization`.
+    * It is the `--base-href` value provided for the application in `package.json`. We will need to exclude the starting and trailing forward-slash, '/' from this value. Considering the value provided for our application in previous steps, the value will be: `custom-oms-buc-customization`.
 3. `ADDITONAL_CURL_OPTIONS`. Value: `"-v -x proxy.us.ibm.com:8080 -m 300"`
     * This is needed in the script to upload the artifacts as zip to BUC.
 4. `BUC_HOSTNAME`. Value: `https://app.omsbusinessusercontrols.ibm.com`.
@@ -16,9 +16,9 @@ Once a feature development reaches certain milestone, the content needs to be pu
 **Steps:**
 1. Ensure that the **features.json** file has the latest content with all features.
 2. Setup a CI-CD pipeline to ensure that whenever the main branches are updated, the deployment is updated.
-    * The reference repository ( https://github.ibm.com/WCI/buc-custom-oms-buc-customization ) has travis configured for CI-CD tasks.
-    * Detailed steps to setup travis are not in the scope of this doc as different CI-CD pipelines apart from travis can be used by customization teams. The `.travis.yml` file: https://github.ibm.com/WCI/buc-custom-oms-buc-customization/blob/develop/.travis.yml can be viewed for reference implementation. High level tasks:
-        * Enable travis for the selected repository from your travis profile page. This should link the Deploy keys on Settings -> Deploy Keys page on your repository.
+    * The reference repository ( https://github.com/IBM/oms-buc-customization ) has travis configured for CI-CD tasks.
+    * Detailed steps to setup travis are not in the scope of this doc as different CI-CD pipelines apart from travis can be used by customization teams. The `.travis.yml` file: https://github.com/IBM/oms-buc-customization/blob/develop/.travis.yml can be viewed for reference implementation. High level tasks:
+        * Enable travis for the selected repository from your travis profile page.
         * Define all the above variables/attributes as the environment variables on the Settings page for the travis build page of the repository.
         * Create `.travis.yml` and `publish-to-buc.sh` files for your repository and commit them.
     * The chief tasks of the CI-CD pipeline will be to:
@@ -28,7 +28,7 @@ Once a feature development reaches certain milestone, the content needs to be pu
             * `DIST_DIRECTORY`: the dist folder that contains the build artifacts.
             * `CLIENT_ID`: the relevant `BUC_CLIENT_ID_<branch name>` for the branch identified in **step i**.
             * `CLIENT_SECRET`: the relevant `BUC_CLIENT_SECRET_<branch name>` for the branch identified in step i.
-3. `publish-to-buc.sh`: Located at: https://github.ibm.com/WCI/buc-custom-oms-buc-customization/blob/develop/publish-to-buc.sh , this script performs 2 tasks -
+3. `publish-to-buc.sh`: Located at: https://github.com/IBM/oms-buc-customization/blob/develop/publish-to-buc.sh , this script performs 2 tasks -
     * Create the zip - **assets.zip** in the required folder structure to upload to BUC:
         ```
         assets.zip
@@ -45,7 +45,7 @@ The customization developers will still view the content from local development 
 
 **Propagating code between branches and their linked tenants:**
 
-As mentioned on the [Configure customization for BUC tenants](https://github.ibm.com/WCI/buc-custom-oms-buc-customization/wiki/Configure-customization-for-BUC-tenants) page, BUC recommends separate branches for each tenant type. It allows cascading of features from DEV (visible to dev teams) to PROD (visible to customer) tenants as they are associated to respective git branches and the branch related CI-CD pipeline and BUC COS folders.
+As mentioned on the [Configure customization for BUC tenants](https://github.com/IBM/oms-buc-customization/wiki/Configure-customization-for-BUC-tenants) page, BUC recommends separate branches for each tenant type. It allows cascading of features from DEV (visible to dev teams) to PROD (visible to customer) tenants as they are associated to respective git branches and the branch related CI-CD pipeline and BUC COS folders.
 
 Since the branches ascend from DEV to PROD tenants, we recommend following the pattern to merge code from lower branch to higher `develop` -> `master` -> `release` -> `production` branches in git to reflect the progression of development, testing and feature acceptance.
 
