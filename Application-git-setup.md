@@ -3,7 +3,7 @@
 We recommend using this git repository ( https://github.com/IBM/oms-buc-customization ) as a starting reference repository for custom application development.
 
 **Steps to create a new git repository and push code from reference repo to it:**
-1. Create your new git repository on https://github.com:IBM/ or https://github.ibm.com/
+1. Create your new git repository on https://github.com/ or https://github.ibm.com/
     * Ensure that **Initialize this repository with a README** is not selected as we need to import from a different repository.
     * Once completed, note the ssh url for the newly created git repository.
     * We recommend starting the name with **custom-**. Let us assume the name chosen was: **custom-oms-buc-customization** on github:IBM, so the ssh url will be: `git@github.com:IBM/custom-oms-buc-customization.git`.
