@@ -57,7 +57,7 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
     * This is the relative url that will be displayed in the browser's address bar when this feature is selected.
     * For any single feature or parent feature, we recommend to keep this value same as the `base-href` value to be provided in the `package.json` file. Thus, it will start with a forward slash: "/". Trailing slash is not required.
     * In case of child features, it should start with the `base-href`. We recommend the pattern: `<base-href value>/<relative angular route for the feature in routing module file>`. Other patterns may be followed as well but path should start with `base-href`.
-    * Set values as: `/custom-buc-custom-oms-buc-customization`, `/custom-buc-custom-oms-buc-customization/home/ivhome` and `/custom-buc-custom-oms-buc-customization/home/omshome`.
+    * Set values as: `/custom-oms-buc-customization`, `/custom-oms-buc-customization/home/ivhome` and `/custom-oms-buc-customization/home/omshome`.
 11. Enable UI to be hosted by BUC checkbox:
     * By default, this option is selected for all new features and we recommend keeping this unchanged for most application setup.
     * In this case, **BUC hosted relative url** needs to be provided.
@@ -69,7 +69,7 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
     * Customization developer needs to provide the relative path to their application here starting from the `base-href` value to be provided in the package.json. It will start with a forward slash: "/" and trailing slash is not required.
     * In case of child features, following pattern must be observed: `<base-href value>/<relative angular route for the feature in routing module file>` to avoid invalid url.
     * This relative path is converted into the correct iframe src for the tenant by BUC.
-    * Set values as: `/custom-buc-custom-oms-buc-customization`, `/custom-buc-custom-oms-buc-customization/home/ivhome` and `/custom-buc-custom-oms-buc-customization/home/omshome`.
+    * Set values as: `/custom-oms-buc-customization`, `/custom-oms-buc-customization/home/ivhome` and `/custom-oms-buc-customization/home/omshome`.
 13. Url:
     * This option is available when **Enable UI to be hosted by BUC** checkbox is deselected.
     * Customization developer needs to provide the complete path to the url from which their application will be accessible. Only https protocol is supported for security.
@@ -78,7 +78,7 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
 14. Local development mode url:
     * The url entered here becomes the iframe src if **Enable local development mode** checkbox is selected.
     * It must be a bucgenerichost https url on which the local angular development server is running.
-    * Set values as: `https://bucgenerichost:9000/custom-buc-custom-oms-buc-customization`, `https://bucgenerichost:9000/custom-buc-custom-oms-buc-customization/home/ivhome` and `https://bucgenerichost:9000/custom-buc-custom-oms-buc-customization/home/omshome`.
+    * Set values as: `https://bucgenerichost:9000/custom-oms-buc-customization`, `https://bucgenerichost:9000/custom-oms-buc-customization/home/ivhome` and `https://bucgenerichost:9000/custom-oms-buc-customization/home/omshome`.
 15. Feature json:
     * This field provides the json that needs to be added to the `features.json` file in the application's git repository.
     * If the feature has unsaved content, the value will not be displayed as it is generated only after the changes are saved in BUC.
@@ -103,11 +103,11 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
 | **Enable feature for persona: Tenant administrator checkbox** state | _selected_ | _deselected_ | _selected_ |
 | **State** | ACTIVE | ACTIVE | ACTIVE |
 | **Enable local development mode checkbox** state | _selected_ | _selected_ | _selected_ |
-| **Path** | /custom-buc-custom-oms-buc-customization | /custom-buc-custom-oms-buc-customization/home/ivhome | /custom-buc-custom-oms-buc-customization/home/omshome |
+| **Path** | /custom-oms-buc-customization | /custom-oms-buc-customization/home/ivhome | /custom-oms-buc-customization/home/omshome |
 | **Enable UI to be hosted by BUC checkbox** state | _selected_ | _selected_ | _selected_ |
-| **BUC hosted relative url** | /custom-buc-custom-oms-buc-customization | /custom-buc-custom-oms-buc-customization/home/ivhome | /custom-buc-custom-oms-buc-customization/home/omshome |
+| **BUC hosted relative url** | /custom-oms-buc-customization | /custom-oms-buc-customization/home/ivhome | /custom-oms-buc-customization/home/omshome |
 | **Url** | `NA` | `NA` | `NA` |
-| **Local development mode url** | https://bucgenerichost:9000/custom-buc-custom-oms-buc-customization | https://bucgenerichost:9000/custom-buc-custom-oms-buc-customization/home/ivhome | https://bucgenerichost:9000/custom-buc-custom-oms-buc-customization/home/omshome |
+| **Local development mode url** | https://bucgenerichost:9000/custom-oms-buc-customization | https://bucgenerichost:9000/custom-oms-buc-customization/home/ivhome | https://bucgenerichost:9000/custom-oms-buc-customization/home/omshome |
 
 **NOTE:**
 
