@@ -11,7 +11,7 @@ Typically, a customer will have at least 4 different BUC tenants. We recommend c
 | CustomerABC_pre_prod_tenant | STAGE | release |
 | CustomerABC_prod_tenant | PROD | production |
 
-Refer [Application git setup](https://github.ibm.com/WCI/buc-custom-oms-buc-customization/wiki/Application-git-setup) for further details and significance of this association.
+Refer [Application git setup](https://github.com/IBM/oms-buc-customization/wiki/Application-git-setup) for further details and significance of this association.
 
 **Steps:**
 
