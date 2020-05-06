@@ -118,4 +118,4 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
 2.  Once **Enable local development mode** checkbox is selected, all OMS calls will be made to local DTK OMS instead of the OMS configured for the tenant.
     * This is done as customization developers typically have OMS on a local DTK deployment and that OMS is configured to carry out feature development.
     * Alternately, in case every developer does not have a local DTK setup and instead the customization team utilizes a team DTK, `BucSvcAngularStaticAppInfoFacadeUtil.setLocalDevModeCustomizationTeamOMSInstance()` can be used in `app.module.ts` to point to an https OMS url setup for the customization team.
-    * This override will work only for DEV tenant when **Enable local development mode** checkbox is selected.
+    * This override will work only for DEV tenant when **Enable local development mode** checkbox is selected. So, additional conditional checks in other branches and tenants are not required.
