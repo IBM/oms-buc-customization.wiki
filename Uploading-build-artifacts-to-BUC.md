@@ -23,11 +23,11 @@ Once a feature development reaches certain milestone, the content needs to be pu
         * Create `.travis.yml` and `publish-to-buc.sh` files for your repository and commit them.
     * The chief tasks of the CI-CD pipeline will be to:
         1. Depending on the current branch, correctly identify the relevant: `COS_FOLDER_ID_<branch name>`, `BUC_CLIENT_ID_<branch name>` and `BUC_CLIENT_SECRET_<branch name>` variables.
-        2. Complete a yarn build with `--base-href` and `--deploy-url` as `<relevant COS_FOLDER_ID in **step a**>/<APP_NAME variable>/`. This will ensure that the application uri generated stays relevant to the application and the COS folder for the branch-tenant combination.
+        2. Complete a yarn build with `--base-href` and `--deploy-url` as `<relevant COS_FOLDER_ID in step a>/<APP_NAME variable>/`. This will ensure that the application uri generated stays relevant to the application and the COS folder for the branch-tenant combination.
         3. Once the build is completed, the dist folder contains the assets to zip and upload. The `publish-to-buc.sh` must be invoked with the arguments:
             * `DIST_DIRECTORY`: the dist folder that contains the build artifacts.
-            * `CLIENT_ID`: the relevant `BUC_CLIENT_ID_<branch name>` for the branch identified in **step i**.
-            * `CLIENT_SECRET`: the relevant `BUC_CLIENT_SECRET_<branch name>` for the branch identified in step i.
+            * `CLIENT_ID`: the relevant `BUC_CLIENT_ID_<branch name>` for the branch identified in **step a**.
+            * `CLIENT_SECRET`: the relevant `BUC_CLIENT_SECRET_<branch name>` for the branch identified in **step a**.
 3. `publish-to-buc.sh`: Located at: https://github.com/IBM/oms-buc-customization/blob/develop/publish-to-buc.sh , this script performs 2 tasks -
     * Create the zip - **assets.zip** in the required folder structure to upload to BUC:
         ```
