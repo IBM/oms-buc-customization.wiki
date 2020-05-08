@@ -4,7 +4,7 @@ All BUC features are rendered inside the shell as an iframe with a BUC hosted (o
 
 1. Local angular development server
 2. BUC hosted url
-3. Custom non-BUC hosted url
+<!-- 3. Custom non-BUC hosted url -->
 
 and the option to toggle between these options using a simple checkbox.
 
@@ -49,7 +49,7 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
     * If it is required to temporarily make a feature unavailable in the ribbon for all users, then INACTIVE can be selected.
 9. Enable local development mode checkbox:
     * Once selected, the iframe src for the feature will be the value provided in **Local development mode url**.
-    * If deselected, the iframe src for the feature will be the value provided in **BUC hosted relative url** or **Url**.
+    * If deselected, the iframe src for the feature will be the value provided in **BUC hosted relative url**<!-- or **Url**-->.
     * It is recommended to leave this selected when starting with customization development so that local angular server can be used by customization developer to access and develop the application.
     * Once certain development milestone is reached and feature is committed to develop branch, the CI-CD pipleline will upload the artifacts to BUC or the custom url.
     * For all the 3 custom features, leave this option selected.
@@ -61,8 +61,10 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
 11. Enable UI to be hosted by BUC checkbox:
     * By default, this option is selected for all new features and we recommend keeping this unchanged for most application setup.
     * In this case, **BUC hosted relative url** needs to be provided.
+<!--
     * This checkbox should be deselected only if the application wishes to host the ui themselves. It is not recommended for BUC cloud customers. Only on-perm customers may choose to use this option.
     * Once deselected, **Url** needs to be provided.
+-->
     * Retain the default selection for all 3 features.
 12. BUC hosted relative url:
     * This option is available when **Enable UI to be hosted by BUC** checkbox is selected.
@@ -70,21 +72,23 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
     * In case of child features, following pattern must be observed: `<base-href value>/<relative angular route for the feature in routing module file>` to avoid invalid url.
     * This relative path is converted into the correct iframe src for the tenant by BUC.
     * Set values as: `/custom-oms-buc-customization`, `/custom-oms-buc-customization/home/ivhome` and `/custom-oms-buc-customization/home/omshome`.
+<!--
 13. Url:
     * This option is available when **Enable UI to be hosted by BUC** checkbox is deselected.
     * Customization developer needs to provide the complete path to the url from which their application will be accessible. Only https protocol is supported for security.
     * This will be used as the iframe src value.
     * This is not used in our tutorial.
-14. Local development mode url:
+-->
+13. Local development mode url:
     * The url entered here becomes the iframe src if **Enable local development mode** checkbox is selected.
     * It must be a bucgenerichost https url on which the local angular development server is running.
     * Set values as: `https://bucgenerichost:9000/custom-oms-buc-customization`, `https://bucgenerichost:9000/custom-oms-buc-customization/home/ivhome` and `https://bucgenerichost:9000/custom-oms-buc-customization/home/omshome`.
-15. Feature json:
+14. Feature json:
     * This field provides the json that needs to be added to the `features.json` file in the application's git repository.
     * If the feature has unsaved content, the value will not be displayed as it is generated only after the changes are saved in BUC.
-16. Save all changes:
+15. Save all changes:
     * Save the changes and then select each feature to view and copy their feature json. All the 3 newly added feature json values will need to be added inside an array to `features.json` file.
-17. Refresh the browser to view the new entry for _**OMS BUC Customization App**_ in the ribbon.
+16. Refresh the browser to view the new entry for _**OMS BUC Customization App**_ in the ribbon.
     * Local angular development server has already been started in previous step.
     * Click on the required ribbon entry for _**IV Starter Home**_ or _**OMS Starter Home**_ to view the UI and use the application.
 
@@ -106,7 +110,7 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
 | **Path** | /custom-oms-buc-customization | /custom-oms-buc-customization/home/ivhome | /custom-oms-buc-customization/home/omshome |
 | **Enable UI to be hosted by BUC checkbox** state | _selected_ | _selected_ | _selected_ |
 | **BUC hosted relative url** | /custom-oms-buc-customization | /custom-oms-buc-customization/home/ivhome | /custom-oms-buc-customization/home/omshome |
-| **Url** | `NA` | `NA` | `NA` |
+<!--| **Url** | `NA` | `NA` | `NA` |-->
 | **Local development mode url** | https://bucgenerichost:9000/custom-oms-buc-customization | https://bucgenerichost:9000/custom-oms-buc-customization/home/ivhome | https://bucgenerichost:9000/custom-oms-buc-customization/home/omshome |
 
 **NOTE:**
@@ -115,7 +119,8 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
     * Hence, all team members need to configure the features individually.
     * This enables customization team members to work specific features at a time without the need to setup all the required git repositories locally.
     * Once the build artifacts are uploaded to BUC, all non-customization developer users will be able to view the features and customization team members would be able to toggle the local development mode on or off to view the local content or BUC hosted content.
-2.  Once **Enable local development mode** checkbox is selected, all OMS calls will be made to local DTK OMS instead of the OMS configured for the tenant.
-    * This is done as customization developers typically have OMS on a local DTK deployment and that OMS is configured to carry out feature development.
-    * Alternately, in case every developer does not have a local DTK setup and instead the customization team utilizes a team DTK, `BucSvcAngularStaticAppInfoFacadeUtil.setLocalDevModeCustomizationTeamOMSInstance()` can be used in `app.module.ts` to point to an https OMS url setup for the customization team.
-    * This override will work only for DEV tenant when **Enable local development mode** checkbox is selected. So, additional conditional checks in other branches and tenants are not required - they will continue to work with configured OMS end point.
+2.  Once **Enable local development mode** checkbox is selected for a DEV tenant, there is a way to change OMS end point to the one configured for the tenant to any other OMS end point.
+    * This is done as customization development teams may have any other OMS installation where the configurations and data is being setup for feature development. It may not always be the OMS configured for the DEV tenant.
+    * The method `BucSvcAngularStaticAppInfoFacadeUtil.setLocalDevModeCustomizationTeamOMSUrl()` can be used in `app.module.ts` to point to any https OMS url.
+    * This override will be used by the framework **only for DEV tenant** and when **Enable local development mode** checkbox is selected.
+    * No, additional conditional checks are required by customization developers on other branches and tenants. The method call can be retained in the git setup as the code propagates through branches because the framework will automatically ignore this on QA, STAGE and PROD tenants.
