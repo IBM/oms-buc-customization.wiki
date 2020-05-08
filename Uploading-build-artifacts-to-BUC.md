@@ -2,7 +2,7 @@
 
 With the above steps, all the developers of the customization team are able to work on the features using local angular development server and view them within BUC.
 
-Once a feature development reaches certain milestone, the content needs to be pushed to one of the 4 main branches so that all other non-customization users can access the content from a centrally hosted url. This page assumes that the **Enable UI to be hosted by BUC** checkbox was selected.
+Once a feature development reaches certain milestone, the content needs to be pushed to one of the 4 main branches so that all other non-customization users can access the content from a centrally hosted url. <!--This page assumes that the **Enable UI to be hosted by BUC** checkbox was selected.-->
 
 **Variables reqired:**
 1. From the page: [Configure customization for BUC tenants](https://github.com/IBM/oms-buc-customization/wiki/Configure-customization-for-BUC-tenants) all the 12 variables/attributes noted for each of the 4 tenants. In case of trying this only for one branch and tenant, at least the 3 variables/attributes for that branch-tenant combination. We assume that all 12 variables/attributes have been noted.
