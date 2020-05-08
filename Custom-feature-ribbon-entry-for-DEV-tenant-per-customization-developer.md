@@ -61,11 +61,9 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
 11. Enable UI to be hosted by BUC checkbox:
     * By default, this option is selected for all new features and we recommend keeping this unchanged for most application setup.
     * In this case, **BUC hosted relative url** needs to be provided.
-<!--
-    * This checkbox should be deselected only if the application wishes to host the ui themselves. It is not recommended for BUC cloud customers. Only on-perm customers may choose to use this option.
-    * Once deselected, **Url** needs to be provided.
--->
     * Retain the default selection for all 3 features.
+<!--* This checkbox should be deselected only if the application wishes to host the ui themselves. It is not recommended for BUC cloud customers. Only on-perm customers may choose to use this option.
+    * Once deselected, **Url** needs to be provided.-->
 12. BUC hosted relative url:
     * This option is available when **Enable UI to be hosted by BUC** checkbox is selected.
     * Customization developer needs to provide the relative path to their application here starting from the `base-href` value to be provided in the package.json. It will start with a forward slash: "/" and trailing slash is not required.
@@ -110,8 +108,8 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
 | **Path** | /custom-oms-buc-customization | /custom-oms-buc-customization/home/ivhome | /custom-oms-buc-customization/home/omshome |
 | **Enable UI to be hosted by BUC checkbox** state | _selected_ | _selected_ | _selected_ |
 | **BUC hosted relative url** | /custom-oms-buc-customization | /custom-oms-buc-customization/home/ivhome | /custom-oms-buc-customization/home/omshome |
-<!--| **Url** | `NA` | `NA` | `NA` |-->
 | **Local development mode url** | https://bucgenerichost:9000/custom-oms-buc-customization | https://bucgenerichost:9000/custom-oms-buc-customization/home/ivhome | https://bucgenerichost:9000/custom-oms-buc-customization/home/omshome |
+<!--| **Url** | `NA` | `NA` | `NA` |-->
 
 **NOTE:**
 
