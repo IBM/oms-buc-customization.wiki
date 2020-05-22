@@ -8,9 +8,7 @@ Once a feature development reaches certain milestone, the content needs to be pu
 1. From the page: [Configure customization for BUC tenants](https://github.com/IBM/oms-buc-customization/wiki/Configure-customization-for-BUC-tenants) all the 12 variables/attributes noted for each of the 4 tenants. In case of trying this only for one branch and tenant, at least the 3 variables/attributes for that branch-tenant combination. We assume that all 12 variables/attributes have been noted.
 2. `APP_NAME`. Value: `custom-oms-buc-customization`.
     * It is the `--base-href` value provided for the application in `package.json`. We will need to exclude the starting and trailing forward-slash, '/' from this value. Considering the value provided for our application in previous steps, the value will be: `custom-oms-buc-customization`.
-3. `ADDITONAL_CURL_OPTIONS`. Value: `"-v -x proxy.us.ibm.com:8080 -m 300"`
-    * This is needed in the script to upload the artifacts as zip to BUC.
-4. `BUC_HOSTNAME`. Value: `https://app.omsbusinessusercontrols.ibm.com`.
+3. `BUC_HOSTNAME`. Value: `https://app.omsbusinessusercontrols.ibm.com`.
     * This is needed in the script to upload the artifacts as zip to BUC.
 
 **Steps:**
