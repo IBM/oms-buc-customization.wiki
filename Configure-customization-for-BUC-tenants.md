@@ -13,7 +13,7 @@ Typically, a customer will have at least 4 different BUC tenants. We recommend c
 
 Refer [Application git setup](https://github.com/IBM/oms-buc-customization/wiki/Application-git-setup) for further details and significance of this association.
 
-**Steps:**
+## Steps:
 
 1. Login to BUC and select the required tenant.
 2. Use the ribbon menu to navigate to: `Settings -> Configuration` page.
@@ -30,7 +30,7 @@ Refer [Application git setup](https://github.com/IBM/oms-buc-customization/wiki/
 8. Complete this for all other tenants as well.
 9. This is not directly related to customization, but ensure that the required subscriptions and end points for OMS, Data Exchange, IV etc. are completed for each tenant.
 
-**Variables:**
+## List of environment Variables:
 
 1. `CUSTOMIZATION_CONTEXT_ROOT_DEVELOP`
 2. `BUC_CLIENT_ID_DEVELOP`

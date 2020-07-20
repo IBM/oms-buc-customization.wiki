@@ -2,16 +2,17 @@
 
 With the above steps, all the developers of the customization team are able to work on the features using local angular development server and view them within BUC.
 
-Once a feature development reaches certain milestone, the content needs to be pushed to one of the 4 main branches so that all other non-customization users can access the content from a centrally hosted url. <!--This page assumes that the **Enable UI to be hosted by BUC** checkbox was selected.-->
+Once a feature development reaches certain milestone, the content needs to be pushed to one of the 4 main branches so that all other non-customization users can access the content from a centrally hosted url. The UI can either be centrally hosted on BUC (If **Enable UI to be hosted by BUC** checkbox was selected during development) or hosted on a separate domain.
 
-**Variables reqired:**
+## Variables reqired:
 1. From the page: [Configure customization for BUC tenants](https://github.com/IBM/oms-buc-customization/wiki/Configure-customization-for-BUC-tenants) all the 12 variables/attributes noted for each of the 4 tenants. In case of trying this only for one branch and tenant, at least the 3 variables/attributes for that branch-tenant combination. We assume that all 12 variables/attributes have been noted.
 2. `APP_NAME`. Value: `custom-oms-buc-customization`.
     * It is the `--base-href` value provided for the application in `package.json`. We will need to exclude the starting and trailing forward-slash, '/' from this value. Considering the value provided for our application in previous steps, the value will be: `custom-oms-buc-customization`.
-3. `BUC_HOSTNAME`. Value: `https://app.omsbusinessusercontrols.ibm.com`.
-    * This is needed in the script to upload the artifacts as zip to BUC.
+3. `IS_HOSTED_ON_BUC` This boolean variable indicates if the UI is hosted on BUC. The build script relies on this variable to decide what content is pushed to BUC as part of the build. If the variable is set to `true` it implies that the UI is hosted on BUC and the build script will package the `features.json` file along with the compiled UI code to push to BUC. If the variable is set to false, the script would only upload the features.json to BUC. **The steps to publish the built UI code to the domain where it's hosted is out of scope of this wiki. This should be done prior to invoking `publish_to_buc.sh` in the CI-CD process**
+4. `BUC_HOSTNAME`. Value: `https://app.omsbusinessusercontrols.ibm.com`.
+    * This is required in the build script to invoke APIs on BUC.
 
-**Steps:**
+## Steps:
 1. Ensure that the **features.json** file has the latest content with all features.
 2. Setup a CI-CD pipeline to ensure that whenever the main branches are updated, the deployment is updated.
     * The reference repository ( https://github.com/IBM/oms-buc-customization ) has travis configured for CI-CD tasks.
@@ -19,29 +20,31 @@ Once a feature development reaches certain milestone, the content needs to be pu
         * Enable travis for the selected repository from your travis profile page.
         * Define all the above variables/attributes as the environment variables on the Settings page for the travis build page of the repository.
         * Create `.travis.yml` and `publish-to-buc.sh` files for your repository and commit them.
-    * The chief tasks of the CI-CD pipeline will be to:
-        a. Depending on the current branch, correctly identify the relevant: `CUSTOMIZATION_CONTEXT_ROOT_<branch name>`, `BUC_CLIENT_ID_<branch name>` and `BUC_CLIENT_SECRET_<branch name>` variables.
-        b. Complete a yarn build with `--base-href` and `--deploy-url` as `<relevant CUSTOMIZATION_CONTEXT_ROOT in step a>/<APP_NAME variable>/`. This will ensure that the application uri generated stays relevant to the application for the branch-tenant combination.
-        c. Once the build is completed, the dist folder contains the assets to zip and upload. The `publish-to-buc.sh` must be invoked with the arguments:
-            * `DIST_DIRECTORY`: the dist folder that contains the build artifacts.
+    * The chief tasks of the CI-CD pipeline will be to:  
+        * Depending on the current branch, correctly identify the relevant: `CUSTOMIZATION_CONTEXT_ROOT_<branch name>`, `BUC_CLIENT_ID_<branch name>` and `BUC_CLIENT_SECRET_<branch name>` variables.  
+        * Complete a yarn build with `--base-href` and `--deploy-url` as `<relevant CUSTOMIZATION_CONTEXT_ROOT in step a>/<APP_NAME variable>/`. This will ensure that the application uri generated stays relevant to the application for the branch-tenant combination.
+        * Once the build is completed, the dist folder contains the assets to zip and upload. The `publish-to-buc.sh` must be invoked with the arguments:  
+            * `DIST_DIRECTORY`: the dist folder that contains the build artifacts.  
             * `CLIENT_ID`: the relevant `BUC_CLIENT_ID_<branch name>` for the branch identified in **step a**.
             * `CLIENT_SECRET`: the relevant `BUC_CLIENT_SECRET_<branch name>` for the branch identified in **step a**.
-3. `publish-to-buc.sh`: Located at: https://github.com/IBM/oms-buc-customization/blob/develop/publish-to-buc.sh , this script performs 2 tasks -
-    * Create the zip - **assets.zip** in the required folder structure to upload to BUC:
-        ```
-        assets.zip
-            |-- features.json
-            |-- assets
-                    |-- all content generated by build under folder: DIST_DIRECTORY/APP_NAME
-        ```
+3. `publish-to-buc.sh`: Located at: https://github.com/IBM/oms-buc-customization/blob/develop/publish-to-buc.sh , this script will publish the assets required to enable the custom feature on BUC. The script operates in two modes controlled by `IS_HOSTED_ON_BUC` environment variable. 
+   1. If `IS_HOSTED_ON_BUC` is set to `true`, it implies that the UI will be hosted on BUC. (It also implies that the features in the **features.json** use relative URLs for the link property.). The script performs 2  tasks:
+       * Create the zip - **assets.zip** in the required folder structure to upload to BUC:
+            ```
+            assets.zip
+                |-- features.json
+                |-- assets
+                        |-- all content generated by build under folder: DIST_DIRECTORY/APP_NAME
+            ```
           
-    * Invoke BUC API to upload the zip for the tenant using curl.
+       * Invoke BUC API to upload the zip for the tenant using curl.
+    2. If `IS_HOSTED_ON_BUC` is set to `false`, it implies that the UI assets are hosted separately on another domain (It also implies that the features in the **features.json** uses absolute URLs for the link property.). The script will invoke a BUC API with the features defined in the **feature.json** file. _The script assumes that the part of hosting the UI on the other domain has been completed before it's invocation_.
 
-Once the upload completes, all the users (even non-customization developers) will be able to view the newly added features when they log into BUC according to their persona. When they select the ribbon entry e.g.: _**IV Starter Home**_, the UI will be served from the BUC deployment url to which the zip was uploaded.
+Once the build is complete, all the users (even non-customization developers) will be able to view the newly added features when they log into BUC according to their persona. When they select the ribbon entry e.g.: _**IV Starter Home**_, the UI will be served from either the BUC `https://static.omsbusinessusercontrols.ibm.com` if hosted on BUC or from the custom domain specified in the features.json.
 
 The customization developers will still view the content from local development mode url. can deselect **Enable local development mode** checkbox on `Customization` page to view the UI from the BUC deployment url instead of local development server.
 
-**Propagating code between branches and their linked tenants:**
+## Propagating code between branches and their linked tenants:
 
 As mentioned on the [Configure customization for BUC tenants](https://github.com/IBM/oms-buc-customization/wiki/Configure-customization-for-BUC-tenants) page, BUC recommends separate branches for each tenant type. It allows cascading of features from DEV (visible to dev teams) to PROD (visible to customer) tenants as they are associated to respective git branches and the branch related CI-CD pipeline.
 

@@ -2,7 +2,7 @@
 
 We recommend using this git repository ( https://github.com/IBM/oms-buc-customization ) as a starting reference repository for custom application development.
 
-**Steps to create a new git repository and push code from reference repo to it:**
+## Steps to create a new git repository and push code from reference repo to it:
 1. Create your new git repository on https://github.com/ or https://github.ibm.com/
     * Ensure that **Initialize this repository with a README** is not selected as we need to import from a different repository.
     * Once completed, note the ssh url for the newly created git repository.
@@ -16,6 +16,6 @@ We recommend using this git repository ( https://github.com/IBM/oms-buc-customiz
 5. Since the branches ascend from DEV to PROD tenants as shown above, we recommend following the pattern to merge code from lower branch to higher `develop` -> `master` -> `release` -> `production` branches in git to reflect the progression of development, testing and feature acceptance.
 6. Complete the step to map localhost to bucgenerichost provided in reference repository: https://github.com/IBM/oms-buc-customization#mapping-localhost-to-bucgenerichost
 
-**Starting the local angular server:**
+## Starting the local angular server:
 1. Information about this step is shared in the readme for the reference repository: https://github.com/IBM/oms-buc-customization#starting-the-app-server-for-local-development
 2. With the local angular development server started and certificate error accepted, the next [wiki step](https://github.com/IBM/oms-buc-customization/wiki/Custom-feature-ribbon-entry-for-DEV-tenant-per-customization-developer) will enable customization developer to add the ribbon entry and access the application in BUC.
