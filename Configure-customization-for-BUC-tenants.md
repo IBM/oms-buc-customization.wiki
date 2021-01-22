@@ -1,10 +1,10 @@
 **Persona: Adam**
 
-BUC has 4 different tenant types: DEV, QA, STAGE and PROD.
+Order Hub has 4 different tenant types: DEV, QA, STAGE and PROD.
 
-Typically, a customer will have at least 4 different BUC tenants. We recommend configuring each tenant as a unique tenant type, and then associating each tenant to a different branch in the application's git repository. Following table summarizes the association:
+Typically, a customer will have at least 4 different Order Hub tenants. We recommend configuring each tenant as a unique tenant type, and then associating each tenant to a different branch in the application's git repository. Following table summarizes the association:
 
-| BUC tenant name | BUC tenant type | Application git branch |
+| Order Hub tenant name | Order Hub tenant type | Application git branch |
 |---|---|---|
 | CustomerABC_dev_tenant | DEV | develop |
 | CustomerABC_qa_tenant | QA | master |
@@ -15,7 +15,7 @@ Refer [Application git setup](https://github.com/IBM/oms-buc-customization/wiki/
 
 ## Steps:
 
-1. Login to BUC and select the required tenant.
+1. Login to Order Hub and select the required tenant.
 2. Use the ribbon menu to navigate to: `Settings -> Configuration` page.
 3. Click on **Edit** button on **Customization configuration**. This will open a popup.
 4. Changing the tenant type or selecting generate or regenerate option will update the tenant with the new configuration automatically and a separate saving step is not required.
