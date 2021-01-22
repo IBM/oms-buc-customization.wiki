@@ -1,10 +1,10 @@
 **Persona: Adam, Adam and Fred combined (recommended)**
 
-All Order Hub features are rendered inside the shell as an iframe with a Order Hub hosted (or external) url as the iframe src. The `Settings -> Customization` page allows the customization developers to add their own features to the ribbon and serve the ui for the feature iframe either from:
+All Order Hub features are rendered inside the shell as an iframe with an IBM hosted (or external) url as the iframe src. The `Settings -> Customization` page allows the customization developers to add their own features to the ribbon and serve the ui for the feature iframe either from:
 
 1. Local angular development server
-2. Order Hub hosted url
-3. Custom non-Order Hub hosted url
+2. IBM hosted url
+3. Custom non-IBM external url
 
 and the option to toggle between these options using a simple checkbox.
 
@@ -23,13 +23,13 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
 2. Click on **Create new** button three times to add 3 new custom features under **Feature list**.
     * These new features will be added at the end of the list.
 3. Rename the features added. Select the custom features added and change their title field:
-    * Change the title of first to: _**OMS BUC Customization App**_
+    * Change the title of first to: _**OMS Order Hub Customization App**_
     * Second to: _**IV Starter Home**_
     * Third to: _**OMS Starter Home**_
     * These title changes are applied immediately to the Feature list.
 4. Re-arrange the features to achieve the desired structure and position. Feature list supports drag and drop. Each custom feature has a separate draggable area at the start.
-    * Drag the features: _**IV Starter Home**_ and _**OMS Starter Home**_ one after the other into the parent feature: _**OMS BUC Customization App**_.
-    * Now, the OMS BUC Customization App feature with its children can be moved to the desired location in the ribbon. For this application, we will add it before the **Settings** feature.
+    * Drag the features: _**IV Starter Home**_ and _**OMS Starter Home**_ one after the other into the parent feature: _**OMS Order Hub Customization App**_.
+    * Now, the OMS Order Hub Customization App feature with its children can be moved to the desired location in the ribbon. For this application, we will add it before the **Settings** feature.
 5. **Feature id**: This is the mandatory unique identifier for the feature and thus cannot be shared with any custom or out of the box feature.
     * It must start with `custom-` and cannot contain any spaces for all custom features added.
     * Set the values as: `custom-oms-buc-customization-app`, `custom-iv-starter-home` and `custom-oms-starter-home` for the features.
@@ -43,15 +43,15 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
         * _**IV Starter Home**_ - to be accessible to Fred (Fulfillment manager) persona
         * _**OMS Starter Home**_ - to be accessible to Adam (Tenant administrator) persona
     * Thus, ensure that only the required persona checkboxes for the features remain selected.
-    * For the parent feature - _**OMS BUC Customization App**_, retain the default selection of both checkboxes as all the users will need this to be available for them in the ribbon.
+    * For the parent feature - _**OMS Order Hub Customization App**_, retain the default selection of both checkboxes as all the users will need this to be available for them in the ribbon.
 8. **State**:
     * By default all new features are marked ACTIVE. Retain this selection for all 3 features.
     * If it is required to temporarily make a feature unavailable in the ribbon for all users, then INACTIVE can be selected.
 9. **Local development environment checkbox**:
-    * Once selected, the iframe src for the feature will be the value provided in **Local development mode url**.
-    * If deselected, the iframe src for the feature will be the value provided in **BUC hosted relative url** if the application is hosted on BUC or **Url** if the application is hosted outside of BUC.
+    * Once selected, the iframe src for the feature will be the value provided in **Local development environment URL**.
+    * If deselected, the iframe src for the feature will be the value provided in **Hosted by IBM relative URL** if the application is hosted by IBM or **URL** if the application is hosted outside of IBM.
     * It is recommended to leave this selected when starting with customization development so that local angular server can be used by customization developer to access and develop the application.
-    * Once certain development milestone is reached and feature is committed to develop branch, the CI-CD pipleline will upload the artifacts to BUC if the UI is to be hosted on BUC. If the UI is being hosted elsewhere, the CI-CD pipeline with upload the **features.json** to BUC.
+    * Once certain development milestone is reached and feature is committed to develop branch, the CI-CD pipleline will upload the artifacts to Order Hub if the UI is to be hosted by IBM. If the UI is being hosted elsewhere, the CI-CD pipeline with upload the **features.json** to Order Hub.
     * For all the 3 custom features, leave this option selected.
 10. **Path**:
     * This is the relative url that will be displayed in the browser's address bar when this feature is selected.
@@ -62,7 +62,7 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
     * By default, this option is selected for all new features and we recommend keeping this unchanged for most application setup.
     * In this case, **BUC hosted relative url** needs to be provided.
     * Retain the default selection for all 3 features.
-    * This checkbox should be deselected only if the application wishes to host the UI themselves. It is not recommended for BUC cloud customers. Only on-perm customers may choose to use this option.
+    * This checkbox should be deselected only if the application wishes to host the UI themselves. It is not recommended for Order Hub cloud customers. Only on-perm customers may choose to use this option.
     * Once deselected, **Url** needs to be provided.
 12. **Relative URL**:
     * This option is available when **Hosted by IBM** checkbox is selected.
@@ -74,7 +74,7 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
     * This option is available when **Hosted by IBM** checkbox is deselected.
     * Customization developer needs to provide the complete path to the url from which their application will be accessible. Only https protocol is supported for security.
     * This will be used as the iframe src value. The value must take into account the `base-href` used during the build. The value will follow the pattern: `https://<domain_name (and port if any)>/<base-href-value>/<relative angular route for the feature in routing module file>`
-    * The **features.json** provided in this repo does not follow this pattern. If the UI will be hosted outside of BUC, modify this file to reflect the changes. The **link** property in each feature entry will change to include the fully qualified domain name where the UI is hosted.
+    * The **features.json** provided in this repo does not follow this pattern. If the UI will be hosted outside of IBM, modify this file to reflect the changes. The **link** property in each feature entry will change to include the fully qualified domain name where the UI is hosted.
 14. **Local development environment url**:
     * The url entered here becomes the iframe src if **Enable local development mode** checkbox is selected.
     * It must be a **bucgenerichost** https url on which the local angular development server is running.
@@ -95,13 +95,13 @@ After one tenant has been marked as DEV (CustomerABC_dev_tenant), all the custom
 |---|---|---|---|
 | **Feature id** | custom-oms-buc-customization-app | custom-iv-starter-home | custom-oms-starter-home |
 | **Icon name** | website-20 | website-20 | website-20 |
-| **Title** | OMS BUC Customization App | IV Starter Home | OMS Starter Home |
+| **Title** | OMS Order Hub Customization App | IV Starter Home | OMS Starter Home |
 | **Enable feature for persona: Filfillment manager checkbox** state | _selected_ | _selected_ | _deselected_ |
 | **Enable feature for persona: Tenant administrator checkbox** state | _selected_ | _deselected_ | _selected_ |
 | **State** | ACTIVE | ACTIVE | ACTIVE |
 | **Enable local development mode checkbox** state | _selected_ | _selected_ | _selected_ |
 | **Path** | /custom-oms-buc-customization | /custom-oms-buc-customization/home/ivhome | /custom-oms-buc-customization/home/omshome |
-| **Enable UI to be hosted by BUC checkbox** state | _selected_ | _selected_ | _selected_ |
+| **Enable UI to be hosted by IBM checkbox** state | _selected_ | _selected_ | _selected_ |
 | **BUC hosted relative url** (if UI is hosted by BUC) | /custom-oms-buc-customization | /custom-oms-buc-customization/home/ivhome | /custom-oms-buc-customization/home/omshome |
 | **Local development mode url** | https://bucgenerichost:9000/custom-oms-buc-customization | https://bucgenerichost:9000/custom-oms-buc-customization/home/ivhome | https://bucgenerichost:9000/custom-oms-buc-customization/home/omshome |
 | **Url** (Enable UI to be hosted by BUC checkbox is deselected) | `Absolute URL of the application` | `https://<domain_name (and port if any)>/<base-href-value>/<relative angular route for the feature in routing module file>` | `https://<domain_name (and port if any)>/<base-href-value>/<relative angular route for the feature in routing module file>` |
