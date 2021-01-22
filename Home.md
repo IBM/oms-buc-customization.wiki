@@ -4,4 +4,4 @@ Steps:
 1. [Configure customization for Order Hub tenants](https://github.com/IBM/oms-buc-customization/wiki/Configure-customization-for-Order-Hub-tenants)
 2. [Application git setup](https://github.com/IBM/oms-buc-customization/wiki/Application-git-setup)
 3. [Custom feature ribbon entry for DEV tenant per customization developer](https://github.com/IBM/oms-buc-customization/wiki/Custom-feature-ribbon-entry-for-DEV-tenant-per-customization-developer)
-4. [Uploading build artifacts to Order Hub](https://github.com/IBM/oms-buc-customization/wiki/Uploading-build-artifacts-to-BUC)
+4. [Uploading build artifacts to Order Hub](https://github.com/IBM/oms-buc-customization/wiki/Uploading-build-artifacts-to-Order-Hub)
