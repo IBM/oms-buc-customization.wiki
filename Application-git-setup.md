@@ -1,4 +1,4 @@
-**Persona: No BUC persona. Applicable for any customization developer.**
+**Persona: No Order Hub persona. Applicable for any customization developer.**
 
 We recommend using this git repository ( https://github.com/IBM/oms-buc-customization ) as a starting reference repository for custom application development.
 
@@ -18,4 +18,4 @@ We recommend using this git repository ( https://github.com/IBM/oms-buc-customiz
 
 ## Starting the local angular server:
 1. Information about this step is shared in the readme for the reference repository: https://github.com/IBM/oms-buc-customization#starting-the-app-server-for-local-development
-2. With the local angular development server started and certificate error accepted, the next [wiki step](https://github.com/IBM/oms-buc-customization/wiki/Custom-feature-ribbon-entry-for-DEV-tenant-per-customization-developer) will enable customization developer to add the ribbon entry and access the application in BUC.
+2. With the local angular development server started and certificate error accepted, the next [wiki step](https://github.com/IBM/oms-buc-customization/wiki/Custom-feature-ribbon-entry-for-DEV-tenant-per-customization-developer) will enable customization developer to add the ribbon entry and access the application in Order Hub.
