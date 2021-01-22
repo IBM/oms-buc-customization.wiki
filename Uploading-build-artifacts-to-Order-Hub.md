@@ -8,9 +8,9 @@ Once a feature development reaches certain milestone, the content needs to be pu
 1. From the page: [Configure customization for Order Hub tenants](https://github.com/IBM/oms-buc-customization/wiki/Configure-customization-for-Order-Hub-tenants) all the 12 variables/attributes noted for each of the 4 tenants. In case of trying this only for one branch and tenant, at least the 3 variables/attributes for that branch-tenant combination. We assume that all 12 variables/attributes have been noted.
 2. `APP_NAME`. Value: `custom-oms-buc-customization`.
     * It is the `--base-href` value provided for the application in `package.json`. We will need to exclude the starting and trailing forward-slash, '/' from this value. Considering the value provided for our application in previous steps, the value will be: `custom-oms-buc-customization`.
-3. `IS_HOSTED_ON_BUC` This boolean variable indicates if the UI is hosted on Order Hub. The build script relies on this variable to decide what content is pushed to Order Hub as part of the build. If the variable is set to `true` it implies that the UI is hosted on Order Hub and the build script will package the `features.json` file along with the compiled UI code to push to Order Hub. If the variable is set to false, the script would only upload the features.json to BUC. **The steps to publish the built UI code to the domain where it's hosted is out of scope of this wiki. This should be done prior to invoking `publish_to_buc.sh` in the CI-CD process**
+3. `IS_HOSTED_ON_BUC` This boolean variable indicates if the UI is hosted on Order Hub. The build script relies on this variable to decide what content is pushed to Order Hub as part of the build. If the variable is set to `true` it implies that the UI is hosted on Order Hub and the build script will package the `features.json` file along with the compiled UI code to push to Order Hub. If the variable is set to false, the script would only upload the features.json to Order Hub. **The steps to publish the built UI code to the domain where it's hosted is out of scope of this wiki. This should be done prior to invoking `publish_to_buc.sh` in the CI-CD process**
 4. `BUC_HOSTNAME`. Value: `https://app.omsbusinessusercontrols.ibm.com`.
-    * This is required in the build script to invoke APIs on BUC.
+    * This is required in the build script to invoke APIs on Order Hub.
 
 ## Steps:
 1. Ensure that the **features.json** file has the latest content with all features.
@@ -46,10 +46,10 @@ The customization developers will still view the content from local development 
 
 ## Propagating code between branches and their linked tenants:
 
-As mentioned on the [Configure customization for BUC tenants](https://github.com/IBM/oms-buc-customization/wiki/Configure-customization-for-Order-Hub-tenants) page, Order Hub recommends separate branches for each tenant type. It allows cascading of features from DEV (visible to dev teams) to PROD (visible to customer) tenants as they are associated to respective git branches and the branch related CI-CD pipeline.
+As mentioned on the [Configure customization for Order Hub tenants](https://github.com/IBM/oms-buc-customization/wiki/Configure-customization-for-Order-Hub-tenants) page, Order Hub recommends separate branches for each tenant type. It allows cascading of features from DEV (visible to dev teams) to PROD (visible to customer) tenants as they are associated to respective git branches and the branch related CI-CD pipeline.
 
 Since the branches ascend from DEV to PROD tenants, we recommend following the pattern to merge code from lower branch to higher `develop` -> `master` -> `release` -> `production` branches in git to reflect the progression of development, testing and feature acceptance.
 
-With the CI-CD pipeline in place and once the features are ready, merge code from `develop` branch to `master`. Once the build completes, select the QA tenant e.g.: `CustomerABC_qa_tenant` on BUC. Now, the newly added feature will be visible in the ribbon and can be accessed fully. The url served will be the BUC hosted url (local dev mode is not applicable for a non-DEV tenant).
+With the CI-CD pipeline in place and once the features are ready, merge code from `develop` branch to `master`. Once the build completes, select the QA tenant e.g.: `CustomerABC_qa_tenant` on BUC. Now, the newly added feature will be visible in the ribbon and can be accessed fully. The url served will be the Order Hub hosted url (local dev mode is not applicable for a non-DEV tenant).
 
 Similar code propagation to `release` and `production` branches will make these features available on STAGE and PROD tenants through the CI-CD pipeline which uploads to Order Hub with the relevant customization context root.
